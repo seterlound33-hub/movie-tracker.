@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101116">
+<title>My Watchlist</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101116;color:#f5f5f7;font-family:Arial,sans-serif}
+header{padding:23px 18px 10px;max-width:950px;margin:auto}
+h1{font-size:27px;margin:0}
+.sub{color:#999;margin:7px 0}
+main{max-width:950px;margin:auto;padding:15px 18px 100px}
+.screen{display:none}
+.screen.active{display:block}
+h2{font-size:20px;margin:18px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stat{background:#1d1e28;padding:15px;border-radius:14px}
+.stat strong{display:block;font-size:25px}
+.stat span{font-size:12px;color:#999}
+.section-title{display:flex;align-items:center;justify-content:space-between}
+.small-btn{background:#292a37;color:#ddd;padding:9px 12px}
+button{border:0;border-radius:10px;padding:12px;background:#8065ed;color:white;font-size:14px;cursor:pointer}
+input,select{background:#20212a;color:white;border:1px solid #383946;border-radius:10px;padding:13px;font-size:15px;min-width:0}
+input{width:100%}
+.search-row{display:flex;gap:8px;margin:15px 0}
+.search-row input{flex:1}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:5px 0 12px}
+.filters button{white-space:nowrap;background:#252631}
+.filters button.active{background:#8065ed}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#1d1e28;border-radius:13px;overflow:hidden;cursor:pointer}
+.poster{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#292a34}
+.card-info{padding:10px}
+.card-info h3{font-size:14px;margin:0 0 6px;line-height:1.35}
+.muted{color:#999;font-size:12px}
+.empty{color:#888;text-align:center;padding:35px 10px;line-height:1.6}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}
+.result{background:#1d1e28;border-radius:13px;overflow:hidden;cursor:pointer}
+.result img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.result p{font-size:13px;padding:0 10px;line-height:1.4}
+.detail-poster{width:100%;max-height:430px;object-fit:contain;object-position:center;background:#191a22;border-radius:15px}
+.detail-title{font-size:25px;margin:16px 0 7px}
+.detail-actions{display:grid;gap:12px;margin-top:20px}
+.detail-actions select{width:100%}
+.back-btn{background:#292a37;margin:8px 0 15px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#191a22;border-top:1px solid #30313b;display:flex;justify-content:center;gap:35px;padding:10px 15px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.nav-btn{background:transparent;color:#aaa;min-width:100px}
+.nav-btn.active{color:#a995ff}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#292a37;padding:12px 18px;border-radius:12px;display:none;z-index:10}
+.note{font-size:12px;color:#777;line-height:1.5;margin-top:25px}
+@media(min-width:650px){
+.grid,.result-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎬 My Watchlist</h1>
+<p class="sub">Твоя личная кинотека</p>
+</header>
+
+<main>
+
+<!-- ГЛАВНАЯ -->
+<section id="home" class="screen active">
+<div class="stats">
+<div class="stat"><strong id="total">0</strong><span>Всего</span></div>
+<div class="stat"><strong id="watched">0</strong><span>Просмотрено</span></div>
+<div class="stat"><strong id="planned">0</strong><span>В планах</span></div>
+</div>
+
+<div class="section-title">
+<h2>Моя коллекция</h2>
+<button class="small-btn" onclick="showScreen('search')">+ Добавить</button>
+</div>
+
+<div class="filters" id="filters">
+<button class="active" data-filter="Все">Все</button>
+<button data-filter="Смотрю">Смотрю</button>
+<button data-filter="Просмотрено">Просмотрено</button>
+<button data-filter="В планах">В планах</button>
+</div>
+
+<div id="library" class="grid"></div>
+<p class="note">Твои записи хранятся в памяти браузера на этом устройстве.</p>
+</section>
+
+<!-- ПОИСК -->
+<section id="search" class="screen">
+<h2>Найти фильм или сериал</h2>
+<div class="search-row">
+<input id="query" placeholder="Название фильма...">
+<button id="searchBtn">Найти</button>
+</div>
+<p class="muted" id="searchMessage">Введи название на русском или английском.</p>
+<div id="results" class="result-grid"></div>
+</section>
+
+<!-- СТРАНИЦА ФИЛЬМА -->
+<section id="details" class="screen">
+<button class="back-btn" onclick="showScreen('home')">← На главную</button>
+<div id="detailContent"></div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+<button class="nav-btn active" id="homeNav" onclick="showScreen('home')">⌂ Главная</button>
+<button class="nav-btn" id="searchNav" onclick="showScreen('search')">⌕ Поиск</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY="myWatchlist_app_v2";
+let movies=[];
+let currentFilter="Все";
+let currentScreen="home";
+let currentMovie=null;
+
+try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+  if(Array.isArray(saved)) movies=saved;
+}catch(e){movies=[]}
+
+const $=id=>document.getElementById(id);
+
+function save(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(movies));
+  }catch(e){
+    alert("Не удалось сохранить данные. Возможно, память браузера заполнена.");
+  }
+  render();
+}
+
+function showToast(message){
+  const toast=$("toast");
+  toast.textContent=message;
+  toast.style.display="block";
+  clearTimeout(showToast.timer);
+  showToast.timer=setTimeout(()=>toast.style.display="none",2200);
+}
+
+function showScreen(name){
+  currentScreen=name;
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $(name).classList.add("active");
+
+  $("homeNav").classList.toggle("active",name==="home");
+  $("searchNav").classList.toggle("active",name==="search");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(name==="home")render();
+}
+
+function posterFallback(title){
+  return "https://placehold.co/400x600/242530/ffffff?text="+encodeURIComponent(title||"No poster");
+}
+
+function safePoster(url,title){
+  return url||posterFallback(title);
+}
+
+function render(){
+  $("total").textContent=movies.length;
+  $("watched").textContent=movies.filter(m=>m.status==="Просмотрено").length;
+  $("planned").textContent=movies.filter(m=>m.status==="В планах").length;
+
+  const list=movies.filter(m=>currentFilter==="Все"||m.status===currentFilter);
+  const library=$("library");
+  library.innerHTML="";
+
+  if(!list.length){
+    library.innerHTML='<div class="empty">Здесь пока пусто.<br>Найди фильм и добавь его в коллекцию!</div>';
+    return;
+  }
+
+  list.slice().reverse().forEach(movie=>{
+    const card=document.createElement("article");
+    card.className="card";
+    card.onclick=()=>openDetails(movie.id);
+
+    const img=document.createElement("img");
+    img.className="poster";
+    img.src=safePoster(movie.poster,movie.title);
+    img.alt=movie.title;
+    img.onerror=()=>{img.onerror=null;img.src=posterFallback(movie.title)};
+
+    const info=document.createElement("div");
+    info.className="card-info";
+
+    const title=document.createElement("h3");
+    title.textContent=movie.title;
+
+    const year=document.createElement("div");
+    year.className="muted";
+    year.textContent=movie.year||"Год неизвестен";
+
+    const status=document.createElement("div");
+    status.className="muted";
+    status.style.marginTop="7px";
+    status.textContent=movie.status;
+
+    info.append(title,year,status);
+    card.append(img,info);
+    library.append(card);
+  });
+}
+
+function openDetails(id){
+  const movie=movies.find(m=>m.id===id);
+  if(!movie)return;
+  currentMovie=movie;
+
+  const root=$("detailContent");
+  root.innerHTML="";
+
+  const img=document.createElement("img");
+  img.className="detail-poster";
+  img.src=safePoster(movie.poster,movie.title);
+  img.alt=movie.title;
+  img.onerror=()=>{img.onerror=null;img.src=posterFallback(movie.title)};
+
+  const title=document.createElement("h2");
+  title.className="detail-title";
+  title.textContent=movie.title;
+
+  const year=document.createElement("p");
+  year.className="muted";
+  year.textContent=movie.year||"Год неизвестен";
+
+  const kind=document.createElement("p");
+  kind.className="muted";
+  kind.textContent=movie.kind==="series"?"Сериал":"Фильм";
+
+  const actions=document.createElement("div");
+  actions.className="detail-actions";
+
+  const statusLabel=document.createElement("label");
+  statusLabel.textContent="Статус";
+  const status=document.createElement("select");
+  ["В планах","Смотрю","Просмотрено"].forEach(s=>{
+    const option=document.createElement("option");
+    option.value=s;
+    option.textContent=s;
+    status.append(option);
+  });
+  status.value=movie.status;
+  status.onchange=()=>{movie.status=status.value;save();showToast("Статус обновлён")};
+  statusLabel.append(status);
+
+  const ratingLabel=document.createElement("label");
+  ratingLabel.textContent="Моя оценка";
+  const rating=document.createElement("select");
+  rating.innerHTML='<option value="0">Без оценки</option>'+
+    Array.from({length:10},(_,i)=>i+1).map(n=>`<option value="${n}">${n}/10</option>`).join("");
+  rating.value=String(movie.rating||0);
+  rating.onchange=()=>{movie.rating=Number(rating.value);save();showToast("Оценка сохранена")};
+  ratingLabel.append(rating);
+
+  const remove=document.createElement("button");
+  remove.textContent="Удалить из коллекции";
+  remove.style.background="#493039";
+  remove.onclick=()=>{
+    if(confirm("Удалить этот фильм из коллекции?")){
+      movies=movies.filter(m=>m.id!==movie.id);
+      save();
+      showScreen("home");
+      showToast("Удалено");
+    }
+  };
+
+  actions.append(statusLabel,ratingLabel,remove);
+  root.append(img,title,year,kind,actions);
+  showScreen("details");
+}
+
+async function searchMovies(){
+  const q=$("query").value.trim();
+  if(!q){$("searchMessage").textContent="Сначала введи название.";return}
+
+  const btn=$("searchBtn");
+  btn.disabled=true;
+  $("results").innerHTML="";
+  $("searchMessage").textContent="Ищем фильмы и сериалы...";
+
+  try{
+    const types=["movie","series"];
+    const responses=await Promise.all(types.map(async type=>{
+      const url="https://v3-cinemeta.strem.io/catalog/"+type+
+        "/top/search="+encodeURIComponent(q)+".json";
+      const response=await fetch(url);
+      if(!response.ok)throw new Error("Search error");
+      const data=await response.json();
+      return (data.metas||[]).map(item=>({...item,kind:type}));
+    }));
+
+    const found=responses.flat();
+    const results=$("results");
+
+    if(!found.length){
+      $("searchMessage").textContent="Ничего не найдено. Попробуй другое название.";
+      return;
+    }
+
+    $("searchMessage").textContent="Нажми на карточку, чтобы добавить фильм.";
+    found.slice(0,20).forEach(movie=>{
+      const card=document.createElement("article");
+      card.className="result";
+
+      const img=document.createElement("img");
+      img.src=safePoster(movie.poster,movie.name);
+      img.alt=movie.name;
+      img.onerror=()=>{img.onerror=null;img.src=posterFallback(movie.name)};
+
+      const name=document.createElement("p");
+      name.textContent=movie.name+(movie.releaseInfo?" ("+movie.releaseInfo+")":"");
+
+      card.append(img,name);
+      card.onclick=()=>addMovie(movie);
+      results.append(card);
+    });
+  }catch(e){
+    $("searchMessage").textContent="Поиск сейчас недоступен. Проверь интернет и попробуй ещё раз.";
+  }finally{
+    btn.disabled=false;
+  }
+}
+
+function addMovie(movie){
+  if(movies.some(m=>m.id===movie.id)){
+    showToast("Уже есть в коллекции!");
+    return;
+  }
+
+  const item={
+    id:movie.id,
+    title:movie.name||"Без названия",
+    year:movie.releaseInfo||"",
+    poster:movie.poster||"",
+    kind:movie.kind||"movie",
+    status:"В планах",
+    rating:0
+  };
+
+  movies.push(item);
+  save();
+  showToast("Добавлено в коллекцию!");
+  openDetails(item.id);
+}
+
+$("searchBtn").addEventListener("click",searchMovies);
+$("query").addEventListener("keydown",e=>{
+  if(e.key==="Enter")searchMovies();
+});
+
+$("filters").querySelectorAll("button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    currentFilter=button.dataset.filter;
+    $("filters").querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
