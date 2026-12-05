@@ -111,6 +111,11 @@ input{width:100%}
 .time-stat strong{display:block;font-size:18px;line-height:1.2;margin-bottom:4px;}
 .time-stat span{font-size:12px;color:#999}
 
+.specials-ignore-btn{background:#2e2f3d;color:#ccc;font-size:13px;padding:8px 14px;margin-bottom:10px;border:1px solid #3d3e4d;}
+.specials-ignore-btn.active{background:#493039;color:#ff9999;border-color:#633b4a;}
+.specials-ignored .ep{opacity:0.4;pointer-events:none;}
+.specials-ignored .ep input{pointer-events:none;}
+
 @media(min-width:650px){
 .grid,.result-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .filter-grid{grid-template-columns:repeat(4,1fr)}
@@ -332,7 +337,6 @@ function parseRuntimeMinutes(val){
   const anyMatch=s.match(/(\d+)/);
   return anyMatch?parseInt(anyMatch[1],10):null;
 }
-
 function formatDuration(min){
   if(min===undefined||min===null||!isFinite(min)||min<=0)return "";
   const h=Math.floor(min/60);
@@ -341,65 +345,54 @@ function formatDuration(min){
   if(h)return h+" ч";
   return m+" мин";
 }
-
 function isAnime(movie){
   const genres=(movie.genres||[]).map(g=>String(g).toLowerCase());
   if(genres.includes("anime")||genres.includes("аниме"))return true;
   if(genres.includes("animation")&&/(anime|аниме)/i.test(movie.title||""))return true;
   return false;
 }
-
-/* средняя длительность серии */
 function averageEpisodeRuntime(movie){
   let sum=0,count=0;
   (movie.seasons||[]).forEach(s=>{
     if(s.number===0)return;
     (s.episodes||[]).forEach(e=>{
-      // если есть точное время серии, берем его, иначе — время сериала
       const epMin = (e.runtimeMin && e.runtimeMin > 0) ? e.runtimeMin : movie.runtimeMin;
       if(epMin && isFinite(epMin) && epMin > 0){
-        sum+=epMin;
-        count++;
+        sum+=epMin; count++;
       }
     });
   });
   if(!count)return null;
   return Math.round(sum/count);
 }
-
-/* ОБЩЕЕ ВРЕМЯ СЕРИАЛА */
 function totalSeriesRuntime(movie){
-  let totalMins=0;
-  let hasEpisodes=false;
+  let totalMins=0,hasEpisodes=false;
   (movie.seasons||[]).forEach(s=>{
     if(s.number===0)return;
     (s.episodes||[]).forEach(e=>{
       hasEpisodes=true;
-      // подстановка: если у серии нет времени, берем среднее сериала
       const epMin = (e.runtimeMin && e.runtimeMin > 0) ? e.runtimeMin : movie.runtimeMin;
-      if(epMin && isFinite(epMin)) {
-        totalMins += epMin;
-      }
+      if(epMin && isFinite(epMin)) totalMins += epMin;
     });
   });
   if(!hasEpisodes) return null;
   return totalMins > 0 ? totalMins : null;
 }
 
-/* суммарное просмотренное время (только отмеченное как просмотренное) */
+/* ---------- СТАТИСТИКА ВРЕМЕНИ (С УЧЕТОМ ИГНОРА) ---------- */
 function watchedTimeStats(){
   let moviesMin=0, seriesMin=0;
   movies.forEach(m=>{
     if(m.kind==="movie"){
-      if(m.status==="Просмотрено"&&m.runtimeMin){
-        moviesMin+=m.runtimeMin;
-      }
+      if(m.status==="Просмотрено"&&m.runtimeMin) moviesMin+=m.runtimeMin;
     }else if(m.kind==="series"){
       (m.seasons||[]).forEach(s=>{
+        // если спешалы проигнорированы — не считаем сезон 0
+        if(s.number===0 && m.specialsIgnored) return;
         (s.episodes||[]).forEach(e=>{
           if(e.watched){
             const epMin = (e.runtimeMin && e.runtimeMin > 0) ? e.runtimeMin : m.runtimeMin;
-            if(epMin>0)seriesMin+=epMin;
+            if(epMin>0) seriesMin+=epMin;
           }
         });
       });
@@ -407,14 +400,14 @@ function watchedTimeStats(){
   });
   return {moviesMin,seriesMin,totalMin:moviesMin+seriesMin};
 }
-
 function watchedSeriesTime(movie){
   let sum=0;
   (movie.seasons||[]).forEach(s=>{
+    if(s.number===0 && movie.specialsIgnored) return; // исключаем
     (s.episodes||[]).forEach(e=>{
       if(e.watched){
         const epMin = (e.runtimeMin && e.runtimeMin > 0) ? e.runtimeMin : movie.runtimeMin;
-        if(epMin>0)sum+=epMin;
+        if(epMin>0) sum+=epMin;
       }
     });
   });
@@ -619,7 +612,7 @@ function getFilteredSorted(){
 function seriesProgress(movie){
   let total=0,watched=0;
   (movie.seasons||[]).forEach(s=>{
-    if(s.number===0)return;
+    if(s.number===0)return; // спешалы всегда игнорируем в основном прогрессе
     (s.episodes||[]).forEach(e=>{total++;if(e.watched)watched++;});
   });
   return {total,watched};
@@ -707,7 +700,7 @@ function render(){
 }
 
 /* ---------- СЕРИИ ---------- */
-function renderSeasonBlock(movie,season,onChange,container){
+function renderSeasonBlock(movie,season,onChange,container,isSpecial=false){
   const eps=season.episodes||[];
   const sBox=document.createElement("div");
   sBox.className="season";
@@ -726,12 +719,19 @@ function renderSeasonBlock(movie,season,onChange,container){
   updateSeasonMeta();
   const body=document.createElement("div");
   body.className="season-body";
+  
+  if(isSpecial && movie.specialsIgnored){
+    body.classList.add("specials-ignored");
+  }
+
   eps.forEach(ep=>{
     const row=document.createElement("div");
     row.className="ep";
     const cb=document.createElement("input");
     cb.type="checkbox";
     cb.checked=!!ep.watched;
+    cb.disabled = (isSpecial && movie.specialsIgnored);
+    
     if(ep.thumbnail){
       const thumb=document.createElement("img");
       thumb.className="ep-thumb";
@@ -748,7 +748,6 @@ function renderSeasonBlock(movie,season,onChange,container){
     t.textContent=`Серия ${ep.number}${ep.name?" — "+ep.name:""}`;
     info.append(t);
     
-    // ИСПРАВЛЕНИЕ: берем время серии, а если его нет - время сериала
     const epMin = (ep.runtimeMin && ep.runtimeMin > 0) ? ep.runtimeMin : movie.runtimeMin;
     if(epMin && isFinite(epMin) && epMin > 0){
       const d=document.createElement("div");
@@ -769,6 +768,7 @@ function renderSeasonBlock(movie,season,onChange,container){
     updateDate();
     info.append(dateEl);
     cb.onchange=()=>{
+      if(isSpecial && movie.specialsIgnored) return;
       ep.watched=cb.checked;
       if(cb.checked){ep.watchedAt=Date.now();}else{ep.watchedAt=null;}
       updateDate();
@@ -1045,23 +1045,43 @@ function openDetails(id){
           }else if(watched===0&&movie.status==="Просмотрено"){
             movie.status="В планах";
           }
-        }else if(sp.total>0&&sp.watched===sp.total){
-          movie.status="Просмотрено";
         }
         status.value=movie.status;
         save();
       }
       regular.forEach(s=>renderSeasonBlock(movie,s,handleEpisodeChange,root));
+      
       if(specials.length){
         const spTitle=document.createElement("h3");
         spTitle.className="specials-title";
         spTitle.textContent="🎁 Спешалы и бонусы";
         root.append(spTitle);
+        
         const spSub=document.createElement("p");
         spSub.className="muted specials-sub";
         const sp=specialsProgress(movie);
         spSub.textContent=`Просмотрено ${sp.watched} из ${sp.total}`;
         root.append(spSub);
+        
+        // Кнопка отключения спешалов
+        const ignoreBtn=document.createElement("button");
+        ignoreBtn.className="specials-ignore-btn";
+        if(movie.specialsIgnored) ignoreBtn.classList.add("active");
+        ignoreBtn.textContent=movie.specialsIgnored ? "Спешалы отключены (вкл)" : "Не учитывать спешалы (в статистике)";
+        ignoreBtn.onclick=()=>{
+          movie.specialsIgnored = !movie.specialsIgnored;
+          if(movie.specialsIgnored){
+            // сбрасываем все галочки в спешалах
+            specials.forEach(s=>s.episodes.forEach(e=>{e.watched=false;e.watchedAt=null}));
+            showToast("Спешалы отключены и не учитываются в статистике");
+          }else{
+            showToast("Спешалы снова активны");
+          }
+          save();
+          openDetails(movie.id); // перерисовываем
+        };
+        root.append(ignoreBtn);
+
         const spContainer=document.createElement("div");
         root.append(spContainer);
         specials.forEach(s=>{
@@ -1069,7 +1089,7 @@ function openDetails(id){
             const sp2=specialsProgress(movie);
             spSub.textContent=`Просмотрено ${sp2.watched} из ${sp2.total}`;
             handleEpisodeChange();
-          },spContainer);
+          },spContainer, true);
         });
       }
     }
@@ -1138,7 +1158,7 @@ function buildSeasons(videos){
       number:v.episode,
       name:v.name||v.title||"",
       thumbnail:v.thumbnail||"",
-      runtimeMin:parseRuntimeMinutes(v.runtime)||null, // если API отдаст
+      runtimeMin:parseRuntimeMinutes(v.runtime)||null,
       watched:false,
       watchedAt:null
     });
@@ -1193,6 +1213,7 @@ async function addMovie(movie){
     rating:0,
     addedAt:Date.now(),
     watchedAt:null,
+    specialsIgnored:false,
     seasons
   };
   movies.push(item);
@@ -1204,9 +1225,16 @@ async function addMovie(movie){
 /* ---------- СТАТИСТИКА ---------- */
 function renderStats(){
   $("sTotal").textContent=movies.length;
+  
+  // Считаем серии, игнорируя отключенные спешалы
   let epTotal=0;
   movies.forEach(m=>{
-    if(m.kind==="series"){(m.seasons||[]).forEach(s=>(s.episodes||[]).forEach(e=>{if(e.watched)epTotal++}))}
+    if(m.kind==="series"){
+      (m.seasons||[]).forEach(s=>{
+        if(s.number===0 && m.specialsIgnored) return;
+        (s.episodes||[]).forEach(e=>{if(e.watched)epTotal++});
+      });
+    }
   });
   $("sEpisodes").textContent=epTotal;
 
@@ -1215,7 +1243,6 @@ function renderStats(){
   $("sAvg").textContent=avg||"—";
 
   const t=watchedTimeStats();
-  // ИСПРАВЛЕНИЕ: выводим точное время, без округления в часы
   $("tTotal").textContent=formatDuration(t.totalMin)||"0 мин";
   $("tMovies").textContent=formatDuration(t.moviesMin)||"0 мин";
   $("tSeries").textContent=formatDuration(t.seriesMin)||"0 мин";
@@ -1258,7 +1285,7 @@ function renderStats(){
   const sortedMonths=Object.entries(monthBuckets).sort((a,b)=>a[0].localeCompare(b[0]));
   drawBars($("chartMonths"),Object.fromEntries(sortedMonths));
 
-  // топ-5 сериалов по времени
+  // топ-5 сериалов (с учетом исключения)
   const seriesTimes=movies
     .filter(m=>m.kind==="series")
     .map(m=>({title:m.title,min:watchedSeriesTime(m)}))
@@ -1274,7 +1301,6 @@ function renderStats(){
     seriesTimes.forEach(x=>{
       const row=document.createElement("div");
       row.className="bar-row";
-      // ИСПРАВЛЕНИЕ: выводим точное время в формате "1 ч 28 мин" (вместо 1.5 ч)
       row.innerHTML=`<div class="bar-label" title="${x.title}">${x.title}</div>
         <div class="bar-track"><div class="bar-fill" style="width:${x.min/max*100}%"></div></div>
         <div class="bar-val" title="${formatDuration(x.min)}">${formatDuration(x.min)}</div>`;
