@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -20,7 +19,7 @@ h2{font-size:20px;margin:18px 0}
 .stat{background:#1d1e28;padding:15px;border-radius:14px}
 .stat strong{display:block;font-size:25px}
 .stat span{font-size:12px;color:#999}
-.section-title{display:flex;align-items:center;justify-content:space-between}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .small-btn{background:#292a37;color:#ddd;padding:9px 12px}
 button{border:0;border-radius:10px;padding:12px;background:#8065ed;color:white;font-size:14px;cursor:pointer}
 input,select{background:#20212a;color:white;border:1px solid #383946;border-radius:10px;padding:13px;font-size:15px;min-width:0}
@@ -44,15 +43,78 @@ input{width:100%}
 .detail-poster{width:100%;max-height:430px;object-fit:contain;object-position:center;background:#191a22;border-radius:15px}
 .detail-title{font-size:25px;margin:16px 0 7px}
 .detail-actions{display:grid;gap:12px;margin-top:20px}
-.detail-actions select{width:100%}
+.detail-actions select,.detail-actions input[type=date]{width:100%}
 .back-btn{background:#292a37;margin:8px 0 15px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#191a22;border-top:1px solid #30313b;display:flex;justify-content:center;gap:35px;padding:10px 15px calc(10px + env(safe-area-inset-bottom));z-index:5}
-.nav-btn{background:transparent;color:#aaa;min-width:100px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#191a22;border-top:1px solid #30313b;display:flex;justify-content:center;gap:20px;padding:10px 15px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.nav-btn{background:transparent;color:#aaa;min-width:80px;font-size:13px}
 .nav-btn.active{color:#a995ff}
 .toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#292a37;padding:12px 18px;border-radius:12px;display:none;z-index:10}
 .note{font-size:12px;color:#777;line-height:1.5;margin-top:25px}
+
+.filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.filter-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#999}
+.filter-grid select{width:100%;padding:10px;font-size:14px}
+.btn-row{display:flex;gap:8px;margin:10px 0}
+.btn-row button{flex:1}
+
+.progress-wrap{margin:12px 0}
+.progress-bar{height:8px;background:#292a37;border-radius:4px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;background:#8065ed;border-radius:4px;transition:width .3s}
+
+.season{margin:14px 0;border:1px solid #2c2d38;border-radius:12px;overflow:hidden}
+.season-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#1d1e28;cursor:pointer}
+.season-head h4{margin:0;font-size:15px}
+.season-head .meta{font-size:12px;color:#999}
+.season-body{display:none;padding:8px 14px 12px;background:#181920}
+.season.open .season-body{display:block}
+.ep{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #242530}
+.ep:last-child{border-bottom:0}
+.ep input[type=checkbox]{width:18px;height:18px;accent-color:#8065ed;flex-shrink:0}
+.ep-thumb{width:64px;height:38px;object-fit:cover;border-radius:6px;flex-shrink:0;background:#292a37}
+.ep-info{flex:1;min-width:0}
+.ep-info .t{font-size:13px;line-height:1.3}
+.ep-info .d{font-size:11px;color:#888;margin-top:2px}
+
+.specials-title{margin:26px 0 6px;font-size:17px}
+.specials-sub{margin:0 0 8px}
+
+.charts{display:grid;gap:16px;margin:16px 0}
+.chart-box{background:#1d1e28;border-radius:14px;padding:16px}
+.chart-box h3{margin:0 0 12px;font-size:15px}
+.bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.bar-label{width:80px;flex-shrink:0;color:#bbb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{flex:1;background:#292a37;border-radius:6px;height:20px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#8065ed,#a995ff);border-radius:6px;min-width:2px;transition:width .4s}
+.bar-val{width:auto;min-width:34px;text-align:right;flex-shrink:0;color:#ddd;padding-left:5px;}
+.donut-wrap{display:flex;align-items:center;gap:20px}
+.donut{width:120px;height:120px;border-radius:50%;flex-shrink:0;position:relative}
+.donut::after{content:"";position:absolute;inset:18px;background:#1d1e28;border-radius:50%}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;font-size:20px;font-weight:bold}
+.donut-center span{font-size:11px;color:#999;font-weight:normal;margin-top:2px}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.legend-item{display:flex;align-items:center;gap:8px}
+.legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+
+.ratings{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.rating-chip{display:flex;align-items:center;gap:8px;background:#1d1e28;border-radius:10px;padding:8px 12px;font-size:13px}
+.rating-chip .badge{font-weight:bold;font-size:12px;padding:2px 6px;border-radius:5px}
+.badge-imdb{background:#f5c518;color:#000}
+.badge-rt{background:#fa320a;color:#fff}
+.rating-chip .val{font-weight:bold}
+.desc{font-size:14px;line-height:1.55;color:#d7d7db;margin:12px 0}
+.desc.clamped{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.desc-toggle{background:transparent;color:#a995ff;padding:4px 0;font-size:13px}
+.desc-label{font-size:12px;color:#999;margin:14px 0 2px;text-transform:uppercase;letter-spacing:.5px}
+.desc-loading{font-size:13px;color:#777;font-style:italic}
+.time-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:20px 0}
+.time-stat{background:#1d1e28;padding:15px;border-radius:14px}
+.time-stat strong{display:block;font-size:18px;line-height:1.2;margin-bottom:4px;}
+.time-stat span{font-size:12px;color:#999}
+
 @media(min-width:650px){
 .grid,.result-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.filter-grid{grid-template-columns:repeat(4,1fr)}
+.charts{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -65,7 +127,6 @@ input{width:100%}
 
 <main>
 
-<!-- ГЛАВНАЯ -->
 <section id="home" class="screen active">
 <div class="stats">
 <div class="stat"><strong id="total">0</strong><span>Всего</span></div>
@@ -78,18 +139,110 @@ input{width:100%}
 <button class="small-btn" onclick="showScreen('search')">+ Добавить</button>
 </div>
 
-<div class="filters" id="filters">
+<div class="filters" id="statusFilters">
 <button class="active" data-filter="Все">Все</button>
 <button data-filter="Смотрю">Смотрю</button>
 <button data-filter="Просмотрено">Просмотрено</button>
 <button data-filter="В планах">В планах</button>
+<button data-filter="Брошено">Брошено</button>
+</div>
+
+<div class="filter-grid">
+<label>Тип
+<select id="fType"><option value="">Все</option><option value="movie">Фильмы</option><option value="series">Сериалы</option></select>
+</label>
+<label>Жанр
+<select id="fGenre"><option value="">Все</option></select>
+</label>
+<label>Год
+<select id="fYear"><option value="">Все</option></select>
+</label>
+<label>Оценка
+<select id="fRating"><option value="">Все</option><option value="0">Без оценки</option>
+<option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option>
+<option value="6">6+</option><option value="7">7+</option><option value="8">8+</option><option value="9">9+</option><option value="10">10</option>
+</select>
+</label>
+</div>
+
+<div class="filter-grid">
+<label>Сортировка
+<select id="fSort">
+<option value="added_desc">Дата добавления (новые)</option>
+<option value="added_asc">Дата добавления (старые)</option>
+<option value="title_asc">Название (А-Я)</option>
+<option value="title_desc">Название (Я-А)</option>
+<option value="year_desc">Год (новые)</option>
+<option value="year_asc">Год (старые)</option>
+<option value="rating_desc">Оценка (высокие)</option>
+<option value="rating_asc">Оценка (низкие)</option>
+<option value="watched_desc">Дата просмотра (новые)</option>
+<option value="watched_asc">Дата просмотра (старые)</option>
+</select>
+</label>
+<label>Поиск в коллекции
+<input id="fSearch" placeholder="Название...">
+</label>
 </div>
 
 <div id="library" class="grid"></div>
 <p class="note">Твои записи хранятся в памяти браузера на этом устройстве.</p>
 </section>
 
-<!-- ПОИСК -->
+<section id="stats" class="screen">
+<h2>📊 Статистика</h2>
+<div class="stats">
+<div class="stat"><strong id="sTotal">0</strong><span>Всего</span></div>
+<div class="stat"><strong id="sEpisodes">0</strong><span>Серий просмотрено</span></div>
+<div class="stat"><strong id="sAvg">0</strong><span>Средняя оценка</span></div>
+</div>
+
+<h3 style="margin:22px 0 6px;font-size:16px">⏱ Время просмотра</h3>
+<div class="time-stats">
+<div class="time-stat"><strong id="tTotal">0 ч 0 мин</strong><span>Всего</span></div>
+<div class="time-stat"><strong id="tMovies">0 ч 0 мин</strong><span>Фильмы</span></div>
+<div class="time-stat"><strong id="tSeries">0 ч 0 мин</strong><span>Сериалы</span></div>
+</div>
+
+<div class="charts">
+<div class="chart-box">
+<h3>По статусу</h3>
+<div class="donut-wrap">
+<div class="donut" id="donutStatus"><div class="donut-center" id="donutStatusCenter"></div></div>
+<div class="legend" id="legendStatus"></div>
+</div>
+</div>
+<div class="chart-box">
+<h3>По типу</h3>
+<div class="donut-wrap">
+<div class="donut" id="donutType"><div class="donut-center" id="donutTypeCenter"></div></div>
+<div class="legend" id="legendType"></div>
+</div>
+</div>
+<div class="chart-box">
+<h3>По оценкам</h3>
+<div id="chartRatings"></div>
+</div>
+<div class="chart-box">
+<h3>По годам (топ-10)</h3>
+<div id="chartYears"></div>
+</div>
+<div class="chart-box">
+<h3>По жанрам (топ-10)</h3>
+<div id="chartGenres"></div>
+</div>
+<div class="chart-box">
+<h3>Просмотрено по месяцам</h3>
+<div id="chartMonths"></div>
+</div>
+<div class="chart-box" style="grid-column:1/-1">
+<h3>Топ-5 сериалов по времени просмотра</h3>
+<div id="chartTopSeriesTime"></div>
+</div>
+</div>
+<p class="note">Графики строятся по твоей коллекции.</p>
+</section>
+
 <section id="search" class="screen">
 <h2>Найти фильм или сериал</h2>
 <div class="search-row">
@@ -100,7 +253,6 @@ input{width:100%}
 <div id="results" class="result-grid"></div>
 </section>
 
-<!-- СТРАНИЦА ФИЛЬМА -->
 <section id="details" class="screen">
 <button class="back-btn" onclick="showScreen('home')">← На главную</button>
 <div id="detailContent"></div>
@@ -110,13 +262,16 @@ input{width:100%}
 
 <nav class="bottom-nav">
 <button class="nav-btn active" id="homeNav" onclick="showScreen('home')">⌂ Главная</button>
+<button class="nav-btn" id="statsNav" onclick="showScreen('stats')">📊 Статистика</button>
 <button class="nav-btn" id="searchNav" onclick="showScreen('search')">⌕ Поиск</button>
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY="myWatchlist_app_v2";
+const STORAGE_KEY="myWatchlist_app_v8";
+const OMDB_API_KEY="";
+
 let movies=[];
 let currentFilter="Все";
 let currentScreen="home";
@@ -130,14 +285,11 @@ try{
 const $=id=>document.getElementById(id);
 
 function save(){
-  try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(movies));
-  }catch(e){
-    alert("Не удалось сохранить данные. Возможно, память браузера заполнена.");
-  }
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(movies));}
+  catch(e){alert("Не удалось сохранить данные.");}
   render();
+  if(currentScreen==="stats")renderStats();
 }
-
 function showToast(message){
   const toast=$("toast");
   toast.textContent=message;
@@ -145,78 +297,496 @@ function showToast(message){
   clearTimeout(showToast.timer);
   showToast.timer=setTimeout(()=>toast.style.display="none",2200);
 }
-
 function showScreen(name){
   currentScreen=name;
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   $(name).classList.add("active");
-
   $("homeNav").classList.toggle("active",name==="home");
+  $("statsNav").classList.toggle("active",name==="stats");
   $("searchNav").classList.toggle("active",name==="search");
-
   window.scrollTo({top:0,behavior:"smooth"});
   if(name==="home")render();
+  if(name==="stats")renderStats();
+}
+function posterFallback(title){return "https://placehold.co/400x600/242530/ffffff?text="+encodeURIComponent(title||"No poster");}
+function safePoster(url,title){return url||posterFallback(title);}
+function extractYear(releaseInfo){
+  if(!releaseInfo)return "";
+  const m=String(releaseInfo).match(/\d{4}/);
+  return m?m[0]:"";
 }
 
-function posterFallback(title){
-  return "https://placehold.co/400x600/242530/ffffff?text="+encodeURIComponent(title||"No poster");
+/* ---------- ДЛИТЕЛЬНОСТЬ ---------- */
+function parseRuntimeMinutes(val){
+  if(val===undefined||val===null||val==="")return null;
+  if(typeof val==="number"&&isFinite(val))return Math.round(val);
+  const s=String(val).trim().toLowerCase();
+  if(!s)return null;
+  if(/^\d+$/.test(s))return parseInt(s,10);
+  let total=0;
+  const hMatch=s.match(/(\d+)\s*h/);
+  const mMatch=s.match(/(\d+)\s*m/);
+  if(hMatch)total+=parseInt(hMatch[1],10)*60;
+  if(mMatch)total+=parseInt(mMatch[1],10);
+  if(total>0)return total;
+  const anyMatch=s.match(/(\d+)/);
+  return anyMatch?parseInt(anyMatch[1],10):null;
 }
 
-function safePoster(url,title){
-  return url||posterFallback(title);
+function formatDuration(min){
+  if(min===undefined||min===null||!isFinite(min)||min<=0)return "";
+  const h=Math.floor(min/60);
+  const m=min%60;
+  if(h&&m)return h+" ч "+m+" мин";
+  if(h)return h+" ч";
+  return m+" мин";
 }
 
+function isAnime(movie){
+  const genres=(movie.genres||[]).map(g=>String(g).toLowerCase());
+  if(genres.includes("anime")||genres.includes("аниме"))return true;
+  if(genres.includes("animation")&&/(anime|аниме)/i.test(movie.title||""))return true;
+  return false;
+}
+
+/* средняя длительность серии */
+function averageEpisodeRuntime(movie){
+  let sum=0,count=0;
+  (movie.seasons||[]).forEach(s=>{
+    if(s.number===0)return;
+    (s.episodes||[]).forEach(e=>{
+      // если есть точное время серии, берем его, иначе — время сериала
+      const epMin = (e.runtimeMin && e.runtimeMin > 0) ? e.runtimeMin : movie.runtimeMin;
+      if(epMin && isFinite(epMin) && epMin > 0){
+        sum+=epMin;
+        count++;
+      }
+    });
+  });
+  if(!count)return null;
+  return Math.round(sum/count);
+}
+
+/* ОБЩЕЕ ВРЕМЯ СЕРИАЛА */
+function totalSeriesRuntime(movie){
+  let totalMins=0;
+  let hasEpisodes=false;
+  (movie.seasons||[]).forEach(s=>{
+    if(s.number===0)return;
+    (s.episodes||[]).forEach(e=>{
+      hasEpisodes=true;
+      // подстановка: если у серии нет времени, берем среднее сериала
+      const epMin = (e.runtimeMin && e.runtimeMin > 0) ? e.runtimeMin : movie.runtimeMin;
+      if(epMin && isFinite(epMin)) {
+        totalMins += epMin;
+      }
+    });
+  });
+  if(!hasEpisodes) return null;
+  return totalMins > 0 ? totalMins : null;
+}
+
+/* суммарное просмотренное время (только отмеченное как просмотренное) */
+function watchedTimeStats(){
+  let moviesMin=0, seriesMin=0;
+  movies.forEach(m=>{
+    if(m.kind==="movie"){
+      if(m.status==="Просмотрено"&&m.runtimeMin){
+        moviesMin+=m.runtimeMin;
+      }
+    }else if(m.kind==="series"){
+      (m.seasons||[]).forEach(s=>{
+        (s.episodes||[]).forEach(e=>{
+          if(e.watched){
+            const epMin = (e.runtimeMin && e.runtimeMin > 0) ? e.runtimeMin : m.runtimeMin;
+            if(epMin>0)seriesMin+=epMin;
+          }
+        });
+      });
+    }
+  });
+  return {moviesMin,seriesMin,totalMin:moviesMin+seriesMin};
+}
+
+function watchedSeriesTime(movie){
+  let sum=0;
+  (movie.seasons||[]).forEach(s=>{
+    (s.episodes||[]).forEach(e=>{
+      if(e.watched){
+        const epMin = (e.runtimeMin && e.runtimeMin > 0) ? e.runtimeMin : movie.runtimeMin;
+        if(epMin>0)sum+=epMin;
+      }
+    });
+  });
+  return sum;
+}
+
+/* ---------- РЕЙТИНГИ ---------- */
+function extractRatings(meta){
+  const out={imdb:null,tomato:null};
+  if(!meta)return out;
+  if(meta.imdbRating!==undefined&&meta.imdbRating!==null&&meta.imdbRating!==""){
+    const n=parseFloat(meta.imdbRating);
+    if(isFinite(n))out.imdb=n;
+  }
+  if(Array.isArray(meta.ratings)){
+    meta.ratings.forEach(r=>{
+      if(!r||!r.source)return;
+      const src=String(r.source).toLowerCase();
+      const raw=r.value!==undefined?r.value:r.score;
+      const num=typeof raw==="string"?parseFloat(raw.replace("%","")):raw;
+      if(!isFinite(num))return;
+      if(src.includes("imdb")&&out.imdb===null)out.imdb=num;
+      if(src.includes("rotten")||src==="rt")out.tomato=num;
+    });
+  }
+  if(out.tomato===null){
+    const rt=meta.tomatoMeter||meta.tomatoRating||meta.RottenTomatoes||meta.rtRating;
+    if(rt!==undefined&&rt!==null&&rt!==""){
+      const n=typeof rt==="string"?parseFloat(rt.replace("%","")):rt;
+      if(isFinite(n))out.tomato=n;
+    }
+  }
+  return out;
+}
+async function fetchOmdbRatings(imdbId){
+  if(!OMDB_API_KEY||!imdbId)return {tomato:null,imdb:null};
+  try{
+    const url="https://www.omdbapi.com/?apikey="+encodeURIComponent(OMDB_API_KEY)+
+      "&i="+encodeURIComponent(imdbId)+"&plot=short";
+    const r=await fetch(url);
+    if(!r.ok)return {tomato:null,imdb:null};
+    const data=await r.json();
+    if(!data||data.Response==="False")return {tomato:null,imdb:null};
+    let tomato=null,imdb=null;
+    (data.Ratings||[]).forEach(x=>{
+      const src=String(x.Source||"").toLowerCase();
+      if(src.includes("rotten")){
+        const n=parseFloat(String(x.Value||"").replace("%",""));
+        if(isFinite(n))tomato=n;
+      }
+      if(src.includes("internet movie database")){
+        const n=parseFloat(String(x.Value||"").replace("/10",""));
+        if(isFinite(n))imdb=n;
+      }
+    });
+    return {tomato,imdb};
+  }catch(e){return {tomato:null,imdb:null};}
+}
+
+/* ---------- ПЕРЕВОД ---------- */
+async function translateToRussian(text){
+  if(!text)return "";
+  try{
+    const chunk=text.slice(0,480);
+    const url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(chunk)+"&langpair=en|ru";
+    const r=await fetch(url);
+    if(!r.ok)return "";
+    const data=await r.json();
+    const translated=data&&data.responseData&&data.responseData.translatedText;
+    if(!translated)return "";
+    if(/MYMEMORY WARNING/i.test(translated))return "";
+    return translated;
+  }catch(e){return "";}
+}
+
+/* ---------- НЕЧЁТКИЙ ПОИСК ---------- */
+const TRANSLIT_MAP={"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"e","ж":"zh","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"h","ц":"ts","ч":"ch","ш":"sh","щ":"sch","ъ":"","ы":"y","ь":"","э":"e","ю":"yu","я":"ya"};
+const TRANSLIT_REV={};Object.keys(TRANSLIT_MAP).forEach(k=>{TRANSLIT_REV[TRANSLIT_MAP[k]]=TRANSLIT_REV[TRANSLIT_MAP[k]]||k});
+function toLatin(s){return s.toLowerCase().split("").map(c=>TRANSLIT_MAP[c]!==undefined?TRANSLIT_MAP[c]:c).join("");}
+function toCyrillic(s){return s.toLowerCase().split("").map(c=>TRANSLIT_REV[c]||c).join("");}
+function normalize(s){return (s||"").toLowerCase().replace(/ё/g,"е").replace(/[^\wа-я0-9 ]+/gi," ").replace(/\s+/g," ").trim();}
+function levenshtein(a,b){a=a||"";b=b||"";if(a===b)return 0;if(!a.length)return b.length;if(!b.length)return a.length;let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));}prev=cur;}return prev[b.length];}
+function similarity(a,b){a=normalize(a);b=normalize(b);if(!a||!b)return 0;return 1-levenshtein(a,b)/Math.max(a.length,b.length);}
+async function fetchSearch(query,type){
+  try{
+    const url="https://v3-cinemeta.strem.io/catalog/"+type+"/top/search="+encodeURIComponent(query)+".json";
+    const r=await fetch(url);
+    if(!r.ok)return [];
+    const data=await r.json();
+    return (data.metas||[]).map(item=>({...item,kind:type}));
+  }catch(e){return []}
+}
+async function smartSearch(rawQuery){
+  const q=rawQuery.trim();
+  if(!q)return {results:[],tried:[]};
+  const seen=new Set();const all=[];const tried=[];
+  function pushResults(list){list.forEach(item=>{if(!item.id||seen.has(item.id))return;seen.add(item.id);all.push(item);});}
+  tried.push(q);
+  const exact=await Promise.all(["movie","series"].map(t=>fetchSearch(q,t)));
+  pushResults(exact.flat());
+  if(all.length>=8) return {results:all,tried};
+  const variants=new Set();
+  if(/[а-яё]/i.test(q)) variants.add(toLatin(q));
+  if(/[a-z]/i.test(q)) variants.add(toCyrillic(q));
+  for(const v of variants){
+    if(!v||v===q||tried.includes(v))continue;
+    tried.push(v);
+    const res=await Promise.all(["movie","series"].map(t=>fetchSearch(v,t)));
+    pushResults(res.flat());
+    if(all.length>=15)break;
+  }
+  if(all.length<8){
+    for(let cut=q.length-1;cut>=3;cut--){
+      const sub=q.slice(0,cut).trim();
+      if(!sub||tried.includes(sub))continue;
+      tried.push(sub);
+      const res=await Promise.all(["movie","series"].map(t=>fetchSearch(sub,t)));
+      pushResults(res.flat());
+      if(all.length>=15)break;
+    }
+  }
+  if(all.length<5){
+    const words=q.split(/\s+/).filter(Boolean);
+    if(words.length>1){
+      const first=words[0];
+      if(first.length>=3&&!tried.includes(first)){
+        tried.push(first);
+        const res=await Promise.all(["movie","series"].map(t=>fetchSearch(first,t)));
+        pushResults(res.flat());
+      }
+    }
+    if(q.length>4){
+      const head=q.slice(0,4);
+      if(!tried.includes(head)){
+        tried.push(head);
+        const res=await Promise.all(["movie","series"].map(t=>fetchSearch(head,t)));
+        pushResults(res.flat());
+      }
+    }
+  }
+  return {results:all,tried};
+}
+function rankResults(results,rawQuery){
+  const q=normalize(rawQuery);
+  return results.slice().sort((a,b)=>{
+    const sa=similarity(a.name||a.title||"",q);
+    const sb=similarity(b.name||b.title||"",q);
+    return sb-sa;
+  });
+}
+
+/* ---------- ФИЛЬТРЫ ---------- */
+function populateFilters(){
+  const genres=new Set();const years=new Set();
+  movies.forEach(m=>{(m.genres||[]).forEach(g=>genres.add(g));const y=m.year;if(y)years.add(y);});
+  const gSel=$("fGenre");const curG=gSel.value;
+  gSel.innerHTML='<option value="">Все</option>';
+  [...genres].sort().forEach(g=>{const o=document.createElement("option");o.value=g;o.textContent=g;gSel.append(o);});
+  if(curG)gSel.value=curG;
+  const ySel=$("fYear");const curY=ySel.value;
+  ySel.innerHTML='<option value="">Все</option>';
+  [...years].sort((a,b)=>b-a).forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y;ySel.append(o);});
+  if(curY)ySel.value=curY;
+}
+function getFilteredSorted(){
+  const type=$("fType").value;
+  const genre=$("fGenre").value;
+  const year=$("fYear").value;
+  const rating=$("fRating").value;
+  const search=$("fSearch").value.trim().toLowerCase();
+  const sort=$("fSort").value;
+  let list=movies.filter(m=>{
+    if(currentFilter!=="Все"&&m.status!==currentFilter)return false;
+    if(type&&(m.kind||"movie")!==type)return false;
+    if(genre&&!(m.genres||[]).includes(genre))return false;
+    if(year&&String(m.year)!==year)return false;
+    if(rating!==""){
+      const r=m.rating||0;
+      if(rating==="0"){if(r!==0)return false}
+      else if(r<Number(rating))return false;
+    }
+    if(search&&!(m.title||"").toLowerCase().includes(search))return false;
+    return true;
+  });
+  const cmp={
+    added_desc:(a,b)=>(b.addedAt||0)-(a.addedAt||0),
+    added_asc:(a,b)=>(a.addedAt||0)-(b.addedAt||0),
+    title_asc:(a,b)=>(a.title||"").localeCompare(b.title||"","ru"),
+    title_desc:(a,b)=>(b.title||"").localeCompare(a.title||"","ru"),
+    year_desc:(a,b)=>(Number(b.year)||0)-(Number(a.year)||0),
+    year_asc:(a,b)=>(Number(a.year)||0)-(Number(b.year)||0),
+    rating_desc:(a,b)=>(b.rating||0)-(a.rating||0),
+    rating_asc:(a,b)=>(a.rating||0)-(b.rating||0),
+    watched_desc:(a,b)=>(b.watchedAt||0)-(a.watchedAt||0),
+    watched_asc:(a,b)=>(a.watchedAt||0)-(b.watchedAt||0)
+  };
+  list.sort(cmp[sort]||cmp.added_desc);
+  return list;
+}
+
+/* ---------- ПРОГРЕСС ---------- */
+function seriesProgress(movie){
+  let total=0,watched=0;
+  (movie.seasons||[]).forEach(s=>{
+    if(s.number===0)return;
+    (s.episodes||[]).forEach(e=>{total++;if(e.watched)watched++;});
+  });
+  return {total,watched};
+}
+function specialsProgress(movie){
+  let total=0,watched=0;
+  (movie.seasons||[]).forEach(s=>{
+    if(s.number!==0)return;
+    (s.episodes||[]).forEach(e=>{total++;if(e.watched)watched++;});
+  });
+  return {total,watched};
+}
+
+/* ---------- БИБЛИОТЕКА ---------- */
 function render(){
   $("total").textContent=movies.length;
   $("watched").textContent=movies.filter(m=>m.status==="Просмотрено").length;
   $("planned").textContent=movies.filter(m=>m.status==="В планах").length;
-
-  const list=movies.filter(m=>currentFilter==="Все"||m.status===currentFilter);
+  populateFilters();
+  const list=getFilteredSorted();
   const library=$("library");
   library.innerHTML="";
-
   if(!list.length){
     library.innerHTML='<div class="empty">Здесь пока пусто.<br>Найди фильм и добавь его в коллекцию!</div>';
     return;
   }
-
-  list.slice().reverse().forEach(movie=>{
+  list.forEach(movie=>{
     const card=document.createElement("article");
     card.className="card";
     card.onclick=()=>openDetails(movie.id);
-
     const img=document.createElement("img");
     img.className="poster";
     img.src=safePoster(movie.poster,movie.title);
     img.alt=movie.title;
     img.onerror=()=>{img.onerror=null;img.src=posterFallback(movie.title)};
-
     const info=document.createElement("div");
     info.className="card-info";
-
     const title=document.createElement("h3");
     title.textContent=movie.title;
-
     const year=document.createElement("div");
     year.className="muted";
     year.textContent=movie.year||"Год неизвестен";
-
     const status=document.createElement("div");
     status.className="muted";
     status.style.marginTop="7px";
-    status.textContent=movie.status;
-
+    status.textContent=movie.status+(movie.rating?` · ${movie.rating}/10`:"");
     info.append(title,year,status);
+    if(movie.kind==="movie"&&movie.runtimeMin){
+      const dur=document.createElement("div");
+      dur.className="muted";
+      dur.style.marginTop="4px";
+      dur.textContent="⏱ "+formatDuration(movie.runtimeMin);
+      info.append(dur);
+    }else if(movie.kind==="series"){
+      const avg=averageEpisodeRuntime(movie)||movie.runtimeMin;
+      if(avg){
+        const dur=document.createElement("div");
+        dur.className="muted";
+        dur.style.marginTop="4px";
+        dur.textContent="⏱ ~"+formatDuration(avg)+" / серия";
+        info.append(dur);
+      }
+      const totalRt=totalSeriesRuntime(movie);
+      if(totalRt){
+        const tot=document.createElement("div");
+        tot.className="muted";
+        tot.style.marginTop="2px";
+        tot.textContent="Σ "+formatDuration(totalRt)+" всего";
+        info.append(tot);
+      }
+    }
+    if((movie.kind==="series")&&movie.seasons&&movie.seasons.length){
+      const {total,watched}=seriesProgress(movie);
+      if(total>0){
+        const prog=document.createElement("div");
+        prog.className="progress-wrap";
+        prog.innerHTML=`<div class="muted">${watched}/${total} серий</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${Math.round(watched/total*100)}%"></div></div>`;
+        info.append(prog);
+      }
+    }
     card.append(img,info);
     library.append(card);
   });
 }
 
+/* ---------- СЕРИИ ---------- */
+function renderSeasonBlock(movie,season,onChange,container){
+  const eps=season.episodes||[];
+  const sBox=document.createElement("div");
+  sBox.className="season";
+  const head=document.createElement("div");
+  head.className="season-head";
+  const h4=document.createElement("h4");
+  h4.textContent=(season.number===0?"Спешалы и бонусы":"Сезон "+season.number);
+  const sMeta=document.createElement("span");
+  sMeta.className="meta";
+  head.append(h4,sMeta);
+  head.onclick=()=>sBox.classList.toggle("open");
+  function updateSeasonMeta(){
+    const sWatched=eps.filter(e=>e.watched).length;
+    sMeta.textContent=sWatched+"/"+eps.length;
+  }
+  updateSeasonMeta();
+  const body=document.createElement("div");
+  body.className="season-body";
+  eps.forEach(ep=>{
+    const row=document.createElement("div");
+    row.className="ep";
+    const cb=document.createElement("input");
+    cb.type="checkbox";
+    cb.checked=!!ep.watched;
+    if(ep.thumbnail){
+      const thumb=document.createElement("img");
+      thumb.className="ep-thumb";
+      thumb.src=ep.thumbnail;
+      thumb.alt="";
+      thumb.loading="lazy";
+      thumb.onerror=()=>{thumb.style.display="none"};
+      row.append(thumb);
+    }
+    const info=document.createElement("div");
+    info.className="ep-info";
+    const t=document.createElement("div");
+    t.className="t";
+    t.textContent=`Серия ${ep.number}${ep.name?" — "+ep.name:""}`;
+    info.append(t);
+    
+    // ИСПРАВЛЕНИЕ: берем время серии, а если его нет - время сериала
+    const epMin = (ep.runtimeMin && ep.runtimeMin > 0) ? ep.runtimeMin : movie.runtimeMin;
+    if(epMin && isFinite(epMin) && epMin > 0){
+      const d=document.createElement("div");
+      d.className="d";
+      d.textContent="⏱ "+formatDuration(epMin);
+      info.append(d);
+    }
+
+    const dateEl=document.createElement("div");
+    dateEl.className="d";
+    function updateDate(){
+      if(ep.watchedAt){
+        dateEl.textContent="Просмотрено: "+new Date(ep.watchedAt).toLocaleDateString("ru-RU");
+      }else{
+        dateEl.textContent="";
+      }
+    }
+    updateDate();
+    info.append(dateEl);
+    cb.onchange=()=>{
+      ep.watched=cb.checked;
+      if(cb.checked){ep.watchedAt=Date.now();}else{ep.watchedAt=null;}
+      updateDate();
+      updateSeasonMeta();
+      onChange();
+    };
+    row.append(cb,info);
+    body.append(row);
+  });
+  sBox.append(head,body);
+  container.append(sBox);
+}
+
+/* ---------- ДЕТАЛИ ---------- */
 function openDetails(id){
   const movie=movies.find(m=>m.id===id);
   if(!movie)return;
   currentMovie=movie;
-
   const root=$("detailContent");
   root.innerHTML="";
 
@@ -230,13 +800,141 @@ function openDetails(id){
   title.className="detail-title";
   title.textContent=movie.title;
 
-  const year=document.createElement("p");
-  year.className="muted";
-  year.textContent=movie.year||"Год неизвестен";
+  const meta=document.createElement("p");
+  meta.className="muted";
+  meta.textContent=(movie.year||"Год неизвестен")+" · "+(movie.kind==="series"?"Сериал":"Фильм");
 
-  const kind=document.createElement("p");
-  kind.className="muted";
-  kind.textContent=movie.kind==="series"?"Сериал":"Фильм";
+  root.append(img,title,meta);
+
+  const ratingsWrap=document.createElement("div");
+  ratingsWrap.className="ratings";
+  root.append(ratingsWrap);
+
+  function renderRatingsChips(imdb,tomato){
+    ratingsWrap.innerHTML="";
+    if(imdb!==null&&imdb!==undefined){
+      const chip=document.createElement("div");
+      chip.className="rating-chip";
+      chip.innerHTML=`<span class="badge badge-imdb">IMDb</span><span class="val">${Number(imdb).toFixed(1)}</span><span class="muted">/10</span>`;
+      ratingsWrap.append(chip);
+    }
+    if(tomato!==null&&tomato!==undefined){
+      const chip=document.createElement("div");
+      chip.className="rating-chip";
+      chip.innerHTML=`<span class="badge badge-rt">🍅</span><span class="val">${Math.round(tomato)}%</span><span class="muted">Rotten Tomatoes</span>`;
+      ratingsWrap.append(chip);
+    }
+  }
+
+  renderRatingsChips(movie.imdbRating,movie.tomatoMeter);
+
+  if((movie.tomatoMeter===null||movie.tomatoMeter===undefined)&&OMDB_API_KEY&&movie.imdbId){
+    fetchOmdbRatings(movie.imdbId).then(r=>{
+      if(r.tomato!==null){
+        movie.tomatoMeter=r.tomato;
+        if(r.imdb!==null&&!movie.imdbRating)movie.imdbRating=r.imdb;
+        renderRatingsChips(movie.imdbRating,movie.tomatoMeter);
+        save();
+      }
+    });
+  }
+
+  // время
+  if(movie.kind==="movie"&&movie.runtimeMin){
+    const dur=document.createElement("p");
+    dur.className="muted";
+    dur.textContent="⏱ Длительность: "+formatDuration(movie.runtimeMin);
+    root.append(dur);
+  }else if(movie.kind==="series"){
+    const avg=averageEpisodeRuntime(movie)||movie.runtimeMin;
+    if(avg){
+      const dur=document.createElement("p");
+      dur.className="muted";
+      const label=isAnime(movie)?"Аниме":"Сериал";
+      dur.textContent="⏱ "+label+" · средняя серия: ~"+formatDuration(avg);
+      root.append(dur);
+    }
+    const totalRt=totalSeriesRuntime(movie);
+    if(totalRt){
+      const tot=document.createElement("p");
+      tot.className="muted";
+      tot.textContent="⏱ Общее время (по всем сериям): ~"+formatDuration(totalRt);
+      root.append(tot);
+    }
+    const wTime=watchedSeriesTime(movie);
+    if(wTime>0){
+      const wt=document.createElement("p");
+      wt.className="muted";
+      wt.style.color="#a995ff";
+      wt.textContent="✅ Ты уже посмотрел: "+formatDuration(wTime);
+      root.append(wt);
+    }
+  }
+
+  if(movie.genres&&movie.genres.length){
+    const g=document.createElement("p");
+    g.className="muted";
+    g.textContent="Жанры: "+movie.genres.join(", ");
+    root.append(g);
+  }
+
+  const descEn=movie.description||movie.plot||"";
+  if(descEn){
+    const labelEn=document.createElement("div");
+    labelEn.className="desc-label";
+    labelEn.textContent="Описание (English)";
+    root.append(labelEn);
+
+    const pEn=document.createElement("p");
+    pEn.className="desc clamped";
+    pEn.textContent=descEn;
+    root.append(pEn);
+
+    const labelRu=document.createElement("div");
+    labelRu.className="desc-label";
+    labelRu.textContent="Описание (Русский)";
+    root.append(labelRu);
+
+    const pRu=document.createElement("p");
+    pRu.className="desc desc-loading";
+    pRu.textContent="Загружаем перевод…";
+    root.append(pRu);
+
+    let toggleBtn=null;
+    function updateToggle(){
+      if(!toggleBtn)return;
+      const anyClamped=pEn.classList.contains("clamped")||pRu.classList.contains("clamped");
+      toggleBtn.textContent=anyClamped?"Показать полностью":"Свернуть";
+    }
+    toggleBtn=document.createElement("button");
+    toggleBtn.className="desc-toggle";
+    toggleBtn.textContent="Показать полностью";
+    toggleBtn.onclick=()=>{
+      [pEn,pRu].forEach(p=>p.classList.toggle("clamped"));
+      updateToggle();
+    };
+    root.append(toggleBtn);
+
+    (async()=>{
+      if(movie.descriptionRu){
+        pRu.classList.remove("desc-loading");
+        pRu.textContent=movie.descriptionRu;
+        return;
+      }
+      const tr=await translateToRussian(descEn);
+      if(tr){
+        movie.descriptionRu=tr;
+        save();
+        pRu.classList.remove("desc-loading");
+        pRu.textContent=tr;
+      }else{
+        pRu.classList.remove("desc-loading");
+        pRu.textContent="Перевод недоступен.";
+        pRu.style.color="#777";
+        pRu.style.fontStyle="italic";
+      }
+    })();
+  }
 
   const actions=document.createElement("div");
   actions.className="detail-actions";
@@ -244,14 +942,23 @@ function openDetails(id){
   const statusLabel=document.createElement("label");
   statusLabel.textContent="Статус";
   const status=document.createElement("select");
-  ["В планах","Смотрю","Просмотрено"].forEach(s=>{
+  ["В планах","Смотрю","Просмотрено","Брошено"].forEach(s=>{
     const option=document.createElement("option");
-    option.value=s;
-    option.textContent=s;
+    option.value=s;option.textContent=s;
     status.append(option);
   });
   status.value=movie.status;
-  status.onchange=()=>{movie.status=status.value;save();showToast("Статус обновлён")};
+  status.onchange=()=>{
+    movie.status=status.value;
+    if(movie.status==="Просмотрено"){
+      if(movie.kind==="series"){(movie.seasons||[]).forEach(s=>(s.episodes||[]).forEach(e=>e.watched=true));}
+      if(!movie.watchedAt)movie.watchedAt=Date.now();
+    }else if(movie.status==="В планах"){
+      if(movie.kind==="series"){(movie.seasons||[]).forEach(s=>(s.episodes||[]).forEach(e=>e.watched=false));}
+    }
+    save();showToast("Статус обновлён");
+    openDetails(movie.id);
+  };
   statusLabel.append(status);
 
   const ratingLabel=document.createElement("label");
@@ -263,67 +970,147 @@ function openDetails(id){
   rating.onchange=()=>{movie.rating=Number(rating.value);save();showToast("Оценка сохранена")};
   ratingLabel.append(rating);
 
+  actions.append(statusLabel,ratingLabel);
+
+  const dateLabel=document.createElement("label");
+  dateLabel.textContent="Дата просмотра";
+  const dateInput=document.createElement("input");
+  dateInput.type="date";
+  dateInput.value=movie.watchedAt?new Date(movie.watchedAt).toISOString().slice(0,10):"";
+  dateInput.onchange=()=>{
+    movie.watchedAt=dateInput.value?new Date(dateInput.value).getTime():null;
+    save();showToast("Дата сохранена");
+  };
+  dateLabel.append(dateInput);
+  actions.append(dateLabel);
+
   const remove=document.createElement("button");
   remove.textContent="Удалить из коллекции";
   remove.style.background="#493039";
   remove.onclick=()=>{
     if(confirm("Удалить этот фильм из коллекции?")){
       movies=movies.filter(m=>m.id!==movie.id);
-      save();
-      showScreen("home");
-      showToast("Удалено");
+      save();showScreen("home");showToast("Удалено");
     }
   };
+  actions.append(remove);
+  root.append(actions);
 
-  actions.append(statusLabel,ratingLabel,remove);
-  root.append(img,title,year,kind,actions);
+  if(movie.kind==="series"){
+    const allSeasons=movie.seasons||[];
+    const regular=allSeasons.filter(s=>s.number!==0).sort((a,b)=>a.number-b.number);
+    const specials=allSeasons.filter(s=>s.number===0);
+    if(!allSeasons.length){
+      const p=document.createElement("p");
+      p.className="muted";
+      p.textContent="Данные о сериях не загружены. Попробуй перезагрузить сериал из поиска.";
+      root.append(p);
+    }else{
+      const seasonTitle=document.createElement("h3");
+      seasonTitle.textContent="Сезоны и серии";
+      seasonTitle.style.marginTop="22px";
+      root.append(seasonTitle);
+      const summary=document.createElement("div");
+      summary.className="progress-wrap";
+      const summaryText=document.createElement("div");
+      summaryText.className="muted";
+      const summaryBar=document.createElement("div");
+      summaryBar.className="progress-bar";
+      const summaryFill=document.createElement("div");
+      summaryFill.className="progress-fill";
+      summaryBar.append(summaryFill);
+      summary.append(summaryText,summaryBar);
+      root.append(summary);
+      function updateSummary(){
+        const {total,watched}=seriesProgress(movie);
+        if(total>0){
+          summaryText.textContent=`Просмотрено ${watched} из ${total} серий`;
+          summaryFill.style.width=Math.round(watched/total*100)+"%";
+        }else{
+          summaryText.textContent="Нет обычных серий";
+          summaryFill.style.width="0%";
+        }
+      }
+      updateSummary();
+      function handleEpisodeChange(){
+        const {total,watched}=seriesProgress(movie);
+        const sp=specialsProgress(movie);
+        updateSummary();
+        if(total>0){
+          if(watched===total){
+            movie.status="Просмотрено";
+            if(!movie.watchedAt)movie.watchedAt=Date.now();
+          }else if(watched>0&&movie.status==="В планах"){
+            movie.status="Смотрю";
+          }else if(watched===0&&movie.status==="Просмотрено"){
+            movie.status="В планах";
+          }
+        }else if(sp.total>0&&sp.watched===sp.total){
+          movie.status="Просмотрено";
+        }
+        status.value=movie.status;
+        save();
+      }
+      regular.forEach(s=>renderSeasonBlock(movie,s,handleEpisodeChange,root));
+      if(specials.length){
+        const spTitle=document.createElement("h3");
+        spTitle.className="specials-title";
+        spTitle.textContent="🎁 Спешалы и бонусы";
+        root.append(spTitle);
+        const spSub=document.createElement("p");
+        spSub.className="muted specials-sub";
+        const sp=specialsProgress(movie);
+        spSub.textContent=`Просмотрено ${sp.watched} из ${sp.total}`;
+        root.append(spSub);
+        const spContainer=document.createElement("div");
+        root.append(spContainer);
+        specials.forEach(s=>{
+          renderSeasonBlock(movie,s,()=>{
+            const sp2=specialsProgress(movie);
+            spSub.textContent=`Просмотрено ${sp2.watched} из ${sp2.total}`;
+            handleEpisodeChange();
+          },spContainer);
+        });
+      }
+    }
+  }
+
   showScreen("details");
 }
 
+/* ---------- ПОИСК ---------- */
 async function searchMovies(){
   const q=$("query").value.trim();
   if(!q){$("searchMessage").textContent="Сначала введи название.";return}
-
   const btn=$("searchBtn");
   btn.disabled=true;
   $("results").innerHTML="";
   $("searchMessage").textContent="Ищем фильмы и сериалы...";
-
   try{
-    const types=["movie","series"];
-    const responses=await Promise.all(types.map(async type=>{
-      const url="https://v3-cinemeta.strem.io/catalog/"+type+
-        "/top/search="+encodeURIComponent(q)+".json";
-      const response=await fetch(url);
-      if(!response.ok)throw new Error("Search error");
-      const data=await response.json();
-      return (data.metas||[]).map(item=>({...item,kind:type}));
-    }));
-
-    const found=responses.flat();
-    const results=$("results");
-
-    if(!found.length){
+    const {results,tried}=await smartSearch(q);
+    const sorted=rankResults(results,q);
+    const resultsEl=$("results");
+    if(!sorted.length){
       $("searchMessage").textContent="Ничего не найдено. Попробуй другое название.";
       return;
     }
-
-    $("searchMessage").textContent="Нажми на карточку, чтобы добавить фильм.";
-    found.slice(0,20).forEach(movie=>{
+    let msg="Нажми на карточку, чтобы добавить.";
+    if(tried.length>1){
+      msg+=` (учтены похожие запросы: ${tried.slice(1,3).join(", ")}${tried.length>3?"…":""})`;
+    }
+    $("searchMessage").textContent=msg;
+    sorted.slice(0,30).forEach(movie=>{
       const card=document.createElement("article");
       card.className="result";
-
       const img=document.createElement("img");
       img.src=safePoster(movie.poster,movie.name);
       img.alt=movie.name;
       img.onerror=()=>{img.onerror=null;img.src=posterFallback(movie.name)};
-
       const name=document.createElement("p");
       name.textContent=movie.name+(movie.releaseInfo?" ("+movie.releaseInfo+")":"");
-
       card.append(img,name);
       card.onclick=()=>addMovie(movie);
-      results.append(card);
+      resultsEl.append(card);
     });
   }catch(e){
     $("searchMessage").textContent="Поиск сейчас недоступен. Проверь интернет и попробуй ещё раз.";
@@ -332,41 +1119,224 @@ async function searchMovies(){
   }
 }
 
-function addMovie(movie){
+async function fetchMeta(id,kind){
+  try{
+    const url="https://v3-cinemeta.strem.io/meta/"+kind+"/"+encodeURIComponent(id)+".json";
+    const r=await fetch(url);
+    if(!r.ok)return null;
+    const data=await r.json();
+    return data.meta||null;
+  }catch(e){return null}
+}
+
+function buildSeasons(videos){
+  const map={};
+  (videos||[]).forEach(v=>{
+    if(v.season===undefined||v.episode===undefined)return;
+    if(!map[v.season])map[v.season]={number:v.season,episodes:[]};
+    map[v.season].episodes.push({
+      number:v.episode,
+      name:v.name||v.title||"",
+      thumbnail:v.thumbnail||"",
+      runtimeMin:parseRuntimeMinutes(v.runtime)||null, // если API отдаст
+      watched:false,
+      watchedAt:null
+    });
+  });
+  const seasons=Object.values(map).sort((a,b)=>a.number-b.number);
+  seasons.forEach(s=>s.episodes.sort((a,b)=>a.number-b.number));
+  return seasons;
+}
+
+async function addMovie(movie){
   if(movies.some(m=>m.id===movie.id)){
     showToast("Уже есть в коллекции!");
     return;
   }
+  const meta=await fetchMeta(movie.id,movie.kind||"movie");
+  const genres=(meta&&meta.genres)||movie.genres||[];
+  const releaseInfo=(meta&&meta.releaseInfo)||movie.releaseInfo||"";
+  const year=extractYear(releaseInfo)||extractYear(meta&&meta.year)||"";
+  const poster=(meta&&meta.poster)||movie.poster||"";
+  const description=(meta&&(meta.description||meta.plot))||movie.description||"";
+  const imdbId=(meta&&meta.imdb_id)||movie.imdb_id||"";
+  const runtimeMin=parseRuntimeMinutes((meta&&meta.runtime)||movie.runtime)||null;
+  const r=extractRatings(meta||movie);
+  let imdbRating=r.imdb;
+  let tomatoMeter=r.tomato;
+
+  if(OMDB_API_KEY&&imdbId&&(tomatoMeter===null||tomatoMeter===undefined)){
+    const omdb=await fetchOmdbRatings(imdbId);
+    if(omdb.tomato!==null)tomatoMeter=omdb.tomato;
+    if(omdb.imdb!==null&&imdbRating===null)imdbRating=omdb.imdb;
+  }
+
+  let seasons=[];
+  if((movie.kind==="series")&&meta&&meta.videos){
+    seasons=buildSeasons(meta.videos);
+  }
 
   const item={
     id:movie.id,
-    title:movie.name||"Без названия",
-    year:movie.releaseInfo||"",
-    poster:movie.poster||"",
+    title:(meta&&meta.name)||movie.name||"Без названия",
+    year,
+    poster,
     kind:movie.kind||"movie",
+    genres,
+    runtimeMin,
+    description,
+    descriptionRu:"",
+    imdbId,
+    imdbRating,
+    tomatoMeter,
     status:"В планах",
-    rating:0
+    rating:0,
+    addedAt:Date.now(),
+    watchedAt:null,
+    seasons
   };
-
   movies.push(item);
   save();
   showToast("Добавлено в коллекцию!");
   openDetails(item.id);
 }
 
-$("searchBtn").addEventListener("click",searchMovies);
-$("query").addEventListener("keydown",e=>{
-  if(e.key==="Enter")searchMovies();
-});
+/* ---------- СТАТИСТИКА ---------- */
+function renderStats(){
+  $("sTotal").textContent=movies.length;
+  let epTotal=0;
+  movies.forEach(m=>{
+    if(m.kind==="series"){(m.seasons||[]).forEach(s=>(s.episodes||[]).forEach(e=>{if(e.watched)epTotal++}))}
+  });
+  $("sEpisodes").textContent=epTotal;
 
-$("filters").querySelectorAll("button").forEach(button=>{
+  const rated=movies.filter(m=>m.rating>0);
+  const avg=rated.length?Math.round(rated.reduce((s,m)=>s+m.rating,0)/rated.length*10)/10:0;
+  $("sAvg").textContent=avg||"—";
+
+  const t=watchedTimeStats();
+  // ИСПРАВЛЕНИЕ: выводим точное время, без округления в часы
+  $("tTotal").textContent=formatDuration(t.totalMin)||"0 мин";
+  $("tMovies").textContent=formatDuration(t.moviesMin)||"0 мин";
+  $("tSeries").textContent=formatDuration(t.seriesMin)||"0 мин";
+
+  const statuses={};
+  ["В планах","Смотрю","Просмотрено","Брошено"].forEach(s=>statuses[s]=0);
+  movies.forEach(m=>{statuses[m.status]=(statuses[m.status]||0)+1});
+  const statusColors={"В планах":"#8065ed","Смотрю":"#4ea1ff","Просмотрено":"#43c47a","Брошено":"#c45a5a"};
+  drawDonut($("donutStatus"),$("donutStatusCenter"),$("legendStatus"),statuses,statusColors,movies.length);
+
+  const types={"movie":0,"series":0};
+  movies.forEach(m=>{types[m.kind||"movie"]++});
+  drawDonut($("donutType"),$("donutTypeCenter"),$("legendType"),
+    {"Фильмы":types.movie,"Сериалы":types.series},{"Фильмы":"#8065ed","Сериалы":"#43c47a"},movies.length);
+
+  const ratingBuckets={};
+  for(let i=1;i<=10;i++)ratingBuckets[i]=0;
+  ratingBuckets["Без оценки"]=0;
+  movies.forEach(m=>{if(m.rating>0)ratingBuckets[m.rating]++;else ratingBuckets["Без оценки"]++;});
+  drawBars($("chartRatings"),ratingBuckets);
+
+  const yearBuckets={};
+  movies.forEach(m=>{const y=m.year||"Неизвестно";yearBuckets[y]=(yearBuckets[y]||0)+1});
+  const topYears=Object.entries(yearBuckets).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  drawBars($("chartYears"),Object.fromEntries(topYears));
+
+  const genreBuckets={};
+  movies.forEach(m=>(m.genres||[]).forEach(g=>genreBuckets[g]=(genreBuckets[g]||0)+1));
+  const topGenres=Object.entries(genreBuckets).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  drawBars($("chartGenres"),Object.fromEntries(topGenres));
+
+  const monthBuckets={};
+  movies.forEach(m=>{
+    if(m.watchedAt){
+      const d=new Date(m.watchedAt);
+      const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+      monthBuckets[key]=(monthBuckets[key]||0)+1;
+    }
+  });
+  const sortedMonths=Object.entries(monthBuckets).sort((a,b)=>a[0].localeCompare(b[0]));
+  drawBars($("chartMonths"),Object.fromEntries(sortedMonths));
+
+  // топ-5 сериалов по времени
+  const seriesTimes=movies
+    .filter(m=>m.kind==="series")
+    .map(m=>({title:m.title,min:watchedSeriesTime(m)}))
+    .filter(x=>x.min>0)
+    .sort((a,b)=>b.min-a.min)
+    .slice(0,5);
+  const cont=$("chartTopSeriesTime");
+  cont.innerHTML="";
+  if(!seriesTimes.length){
+    cont.innerHTML='<div class="muted">Пока нет отмеченных серий.</div>';
+  }else{
+    const max=Math.max(...seriesTimes.map(x=>x.min),1);
+    seriesTimes.forEach(x=>{
+      const row=document.createElement("div");
+      row.className="bar-row";
+      // ИСПРАВЛЕНИЕ: выводим точное время в формате "1 ч 28 мин" (вместо 1.5 ч)
+      row.innerHTML=`<div class="bar-label" title="${x.title}">${x.title}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${x.min/max*100}%"></div></div>
+        <div class="bar-val" title="${formatDuration(x.min)}">${formatDuration(x.min)}</div>`;
+      cont.append(row);
+    });
+  }
+}
+
+function drawDonut(donutEl,centerEl,legendEl,data,colors,total){
+  centerEl.innerHTML=(total||0)+'<span>всего</span>';
+  const entries=Object.entries(data).filter(([,v])=>v>0);
+  if(!entries.length){
+    donutEl.style.background="#292a37";
+    legendEl.innerHTML='<div class="legend-item muted">Нет данных</div>';
+    return;
+  }
+  let acc=0;
+  const stops=[];
+  entries.forEach(([k,v])=>{
+    const start=acc/total*360;acc+=v;const end=acc/total*360;
+    stops.push(`${colors[k]||"#8065ed"} ${start}deg ${end}deg`);
+  });
+  donutEl.style.background="conic-gradient("+stops.join(",")+")";
+  legendEl.innerHTML="";
+  entries.forEach(([k,v])=>{
+    const item=document.createElement("div");
+    item.className="legend-item";
+    item.innerHTML=`<span class="legend-dot" style="background:${colors[k]||"#8065ed"}"></span>${k}: ${v}`;
+    legendEl.append(item);
+  });
+}
+function drawBars(container,dataObj){
+  container.innerHTML="";
+  const entries=Object.entries(dataObj);
+  if(!entries.length){
+    container.innerHTML='<div class="muted">Нет данных</div>';
+    return;
+  }
+  const max=Math.max(...entries.map(([,v])=>v),1);
+  entries.forEach(([k,v])=>{
+    const row=document.createElement("div");
+    row.className="bar-row";
+    row.innerHTML=`<div class="bar-label" title="${k}">${k}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${v/max*100}%"></div></div>
+      <div class="bar-val">${v}</div>`;
+    container.append(row);
+  });
+}
+
+/* ---------- СОБЫТИЯ ---------- */
+$("searchBtn").addEventListener("click",searchMovies);
+$("query").addEventListener("keydown",e=>{if(e.key==="Enter")searchMovies();});
+$("statusFilters").querySelectorAll("button").forEach(button=>{
   button.addEventListener("click",()=>{
     currentFilter=button.dataset.filter;
-    $("filters").querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+    $("statusFilters").querySelectorAll("button").forEach(b=>b.classList.remove("active"));
     button.classList.add("active");
     render();
   });
 });
+["fType","fGenre","fYear","fRating","fSort"].forEach(id=>{$(id).addEventListener("change",render);});
+$("fSearch").addEventListener("input",render);
 
 render();
 </script>
